@@ -17,10 +17,10 @@ Dieser [http://jan.krummrey.de/2015/09/13/hoehenmesser-fur-unsere-wasserrakete/ 
 * es konnten keine längeren Messreihen wie Flugverläufe gespeichert werden, da der Speicher dafür nicht ausgereicht hat
 * der Arduino nano hat kein WLAN, weshalb man sich immer per USB-Kabel verbinden muss, was schwer möglich ist, wenn der Sensor in einer Rakete eingebaut ist
 
+[[https://raw.githubusercontent.com/JantonDeluxe/luft-waffle/master/Bilder/alter%20hoehenmesser.jpg|300px|Alter Höhenmesser]]
+''Alter Höhenmesser''
 
-![Alter Höhenmesser](https://i1.wp.com/jan.krummrey.de/wp-content/uploads/2015/09/11951281_10153345040958153_9145140276330392700_n.jpg)
-
-Wir haben uns also dafür entschieden, ein hochauflösenderes Display statt den 7-Segmentanzeigen und ein Board mit WLAN und mehr Speicherplatz zu verwenden. Das Display ist nun ein 128×64 Pixel GM009605 OLED-Display mit SSD1306-Controller aus China und das neue Board ein [D1 mini Pro V1.0](https://wiki.wemos.cc/products:retired:d1_mini_pro_v1.1.0) mit ESP8266-Mikrocontroller von WEMOS Electronics.
+Wir haben uns also dafür entschieden, ein hochauflösenderes Display statt den 7-Segmentanzeigen und ein Board mit WLAN und mehr Speicherplatz zu verwenden. Das Display ist nun ein 128×64 Pixel GM009605 OLED-Display mit SSD1306-Controller aus China und das neue Board ein [https://wiki.wemos.cc/products:retired:d1_mini_pro_v1.1.0 D1 mini Pro V1.0] mit ESP8266-Mikrocontroller von WEMOS Electronics.
 
 == 21. August ==
 == 22. August ==
