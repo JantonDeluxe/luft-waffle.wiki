@@ -1,9 +1,9 @@
-### Inhaltsverzeichnis
-* [13. August 2019](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#13-august-2019)
-* [14. August 2019](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#14-august-2019)
-* [15. August 2019](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#15-august-2019)
-* [20. August 2019](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#20-august-2019)
-* [21. August](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#21-august-2019)
+###### Inhaltsverzeichnis
+* [13. August](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#13-august)
+* [14. August](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#14-august)
+* [15. August](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#15-august)
+* [20. August](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#20-august)
+* [21. August](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#21-august)
 * [22. August](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#22-august)
 * [27. August](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#27-august)
 * [28. August](https://github.com/JantonDeluxe/luft-waffle/wiki/Unterrichtstagebuch#28-august)
@@ -19,18 +19,18 @@
 * []()
 * []()
 
-## 13. August 2019
+## 13. August
 In unserer ersten Informatikstunde haben wir uns überlegt, was für Projekte wir gerne machen würden und auf [code.org](https://code.org/) mit einem Einsteiger-Kurs angefangen.
 Unsere Vorkenntnisse sind auf einfache Programmieraufgaben mit [Scratch](https://de.wikipedia.org/wiki/Scratch_(Programmiersprache)) im Rahmen des Jugendwettbewerbs Informatik beschränkt.
 
-## 14. August 2019
+## 14. August
 Heute haben wir einen [GitHub-Account](https://github.com/JantonDeluxe), ein [Repository](https://github.com/JantonDeluxe/luft-waffle) und unsere [Website](https://jantondeluxe.github.io/luft-waffle/) erstellt, die wir über den [editor](https://github.com/JantonDeluxe/luft-waffle/edit/master/README.md) bearbeiten.
 Für die Website benutzen wir vorläufig das [Jekyll](https://jekyllrb.com/)-Theme Minimal, sind aber noch auf der Suche nach einem besseren Theme.
 
-## 15. August 2019
+## 15. August
 Heute haben wir uns für ein Arduino-Projekt entschieden und dafür angefangen, uns mit dem [Arduino](https://arduino.cc) und der Programmiersprache [C](https://de.wikipedia.org/wiki/C_(Programmiersprache)) auseinanderzusetzten. Ebenfalls haben wir Links in unsere Website eingefügt und weiterüberlegt, wie wir am besten lernen und was für ein Projekt genau wir umsetzen wollen.
 
-## 20. August 2019
+## 20. August
 Am Wochenende hatten wir uns dafür entschieden, einen Höhenmesser für Wasserraketen zu bauen. Diese Art von Höhenmesser kostet off-the-shelf mindestens 50 €, weshalb wir Geld sparen und den Sensor selbst bauen wollen. Basieren tut der Höhenmesser auf einem Versuch, den ich, Anton, vor vier Jahren mit meinem Vater unternommen habe. 
 
 Dieser [alte Höhenmesser](http://jan.krummrey.de/2015/09/13/hoehenmesser-fur-unsere-wasserrakete/) hatte jedoch einige Schwachstellen, weshalb wir ihn nie zuende gebaut haben: 
@@ -116,7 +116,7 @@ Diesen Beispiel-Code findet man in der Arduino IDE unter:
 _Datei_ -> _Beispiele_ -> _BMP180_ -> _Examples_ -> _SFE_BMP180_example_
 
 Dabei haben wir die vorgegebene Höhe (Boulder, Colorado: 1655 Meter) auf 0 Meter gesetzt, um die gesuchte relative Höhe zu erhalten:
-```
+```c
 #define ALTITUDE 0.0
 ```
 Danach wurde uns allerdings erstmal trotz Bewegung dauerhaft die Höhe 0 angezeigt:
@@ -135,13 +135,13 @@ Heute haben wir mit Hilfe dieses  das OLED-Display in Betrieb genommen.
 ![alt text](https://github.com/JantonDeluxe/luft-waffle/blob/master/Bilder/Zusammengesteckt%20auf%20Breadboard1.jpeg?raw=true)
 
 Nachdem das Display verkabelt war mussten wir für unser testprogramm die nun die benötigten Libraries installieren:
-```
+```c
 #include <Wire.h>             // Arduino-Standard-Library für die Datenübertragung (I2C)
 #include <SSD1306Ascii.h>     // Library für die Buchstabendarstellung auf dem Display
 #include <SSD1306AsciiWire.h> // Library für die Übertragung auf das OLED-Display 
 ```
 Damit die Library SSD1306AsciiWire funktioniert muss man ein Objekt mit dem Namen "oled" initialisieren:
-```
+```c
 SSD1306AsciiWire oled;    
 ```
 Um das Display später auch ansteuern zu können, muss man die I2C-Adresse des Displays herausfinden. Dabei geholfen hat uns dieses [Tutorial](https://www.instructables.com/id/Monochrome-096-i2c-OLED-display-with-arduino-SSD13/). Für diese Aufgabe gibt es nämlich den [I2C-Scanner](https://playground.arduino.cc/Main/I2cScanner/), den man auf das Board lädt und der einem dann die Adresse des Displays ausgibt. In unserem Fall ist das die Adresse 0x3C (vorher hatten wir den Sensor abgesteckt, damit uns nur die Adresse des Displays angezeigt wird). 
@@ -149,11 +149,11 @@ Um das Display später auch ansteuern zu können, muss man die I2C-Adresse des D
 ![alt text](https://github.com/JantonDeluxe/luft-waffle/blob/master/Bilder/I2c-Scan.png?raw=true)
 
 Also haben wir die Adresse gesetzt:
-```
+```c
 #define I2C_ADDRESS 0x3C 
 ```
 Jetzt kann das Setup beginnen:
-```
+```c
 void setup() {
 Wire.begin();                                // Wire-Protokoll initialisieren (Beginn der Datenübertragung)
   oled.begin(&Adafruit128x64, I2C_ADDRESS);  // Display initialisieren
@@ -166,7 +166,7 @@ Wire.begin();                                // Wire-Protokoll initialisieren (B
 }
 ```
 Das eigentliche Programm besteht dann nur darin, "Hallo!" in großen Buchstaben anzuzeigen:
-```
+```c
 void loop() {
  oled.set2X();                              // Größere Buchstaben
   oled.println("Hallo!");                   // "Hallo!" schreiben
@@ -183,7 +183,7 @@ Heute haben wir angefangen, Daten vom Höhenmesser auf dem Display anzuzeigen. D
 <details><summary>Kombiniertes Programm</summary>
 <p>
   
-```
+```c
 /* Höhenmesser
 
 Fehlercodes:
@@ -330,7 +330,7 @@ double getPressure()
 ## 12. September
 Heute haben wir zunächst die Fehlermeldungen getestet und dann Fehlercodes aufgestellt, da die angezeigten Fehlermeldungen zu lang für das Display waren. Dabei haben wir gleich die Beschreibung unseres Codes oben erweitert:
   
-```
+```c
 /* Höhenmesser
 
 Hardware:
@@ -352,18 +352,18 @@ V1.1.2 Updates for Arduino 1.6.4 5/2015
 */
 ```
 Danach haben wir angefangen, die maximale Höhe zu berechnen. Das tun wir wie beim alten Höhenmesser mit Hilfe zweier neuer Variablen:
-```
+```c
 double highest;     // Max-Druck
 double lowest;      // Min-Druck
 ```
 Wenn der gemessene Höhenunterschied (Variable a) kleiner als der kleinste bzw. größer als der größte Wert ist, wird dieser Wert als höchster (highest) bzw. kleinster (lowest) Wert gesetzt:
-```
+```c
   if (a < lowest) lowest = a;
 
   if (a > highest) highest = a;
 ```
 Den Minimumwert wollen wir nur aus Interesse haben, der Maximumwert soll jedoch angezeigt werden:
-```
+```c
 oled.setCursor(0, 4);                  // Cursor unter die Höhenanzeige bewegen
   if (highest >= 0.0) oled.print(" "); // Leerzeichen, wenn positive Zahl
 oled.print(highest);                   
@@ -373,7 +373,7 @@ Das ganze funktioniert sehr gut, sieht aber nicht gut aus. Deshalb haben wir ang
 
 ## 24. September
 Heute haben wir für das neue Layout für die Temperatur-Anzeige angefangen. Dafür haben wir eine neue Variable deklariert:
-```
+```c
 double T;           // Temperatur
 ```
 In unseren ersten Versuchen wurde erstmal nur die Temperatur zum Start-Zeitpunkt angezeigt. Das wäre akzeptabel, aber nicht das, was wir eigentlich wollen.
@@ -381,17 +381,17 @@ Dann haben wir versucht mit Hilfe von Pointern die Temperatur aus der Definition
 
 ## 25. September
 Heute haben wir das Temperatur-Problem auf eine relativ einfache Weise gelöst. Statt T aus der Definition von getPressure() direkt zu verwenden, haben wir die Temperaturmessung aus getPressure() kopiert und vereinfacht. Zunächst haben wir die Variable status als char deklariert:
-```
+```c
 char status;
 ```
 Und dann die Temperaturmessung von unten kopiert und auf's nötigste reduziert:
-```
+```c
 status = pressure.startTemperature();
 delay(100);
 status = pressure.getTemperature(T);
 ```
 Die Temperatur wird jetzt provisorisch unter dem Maximum angezeigt:
-```
+```c
 // baseline-Druck anzeigen
 oled.setCursor(0, 5);          // Cursor unter die Maximumanzeige bewegen
     if (T >= 0.0) oled.print(" "); // Leerzeichen, wenn positive Zahl
@@ -401,13 +401,13 @@ oled.setCursor(0, 5);          // Cursor unter die Maximumanzeige bewegen
 
 ## 26. September
 Heute haben wir das neue Layout gebaut. Der baseline-Druck steht weiterhin oben rechts, jetzt aber in einer Reihe und mit der Einheit mbar statt mb:
-```
+```c
 oled.clear();
 oled.print(baseline);
 oled.print(" mbar");
 ```
 Darunter kommen, immernoch im setup, die Teile der Anzeige, die sich nicht verändern - also "Hoehe:", "Max:" und Platz für sonstigen Text:
-```
+```c
 // statische Teile der Höhenanzeigen
  oled.setCursor(0, 3);
  oled.print("Hoehe:");
@@ -420,7 +420,7 @@ Darunter kommen, immernoch im setup, die Teile der Anzeige, die sich nicht verä
 ```
 
 Die veränderlichen Teile der Anzeige stehen im Hauptteil des Codes:
-```
+```c
     // Höhenunterschied anzeigen
     oled.set2X();
     oled.setCursor(40, 2);               // Cursor bewegen
@@ -449,7 +449,7 @@ Damit haben wir die ersten drei unserer Ziele erreicht.
 ## 1. Oktober
 Heute haben wir mit der Erstellung des Webservers angefangen.
 Zuerst mussten wir die Macadresse des Boards im seriellen Monitor anzeigen lassen, um es dann in iSurf freizuschalten ([Quelle](https://techtutorialsx.com/2017/04/09/esp8266-get-mac-address/)):
-```
+```c
 #include <ESP8266WiFi.h>
  
 void setup(){
@@ -494,7 +494,7 @@ void loop() {
 }
 ```
 Das ist natürlich nur eine temporäre Lösung das Board in einem existierenden Netzwerk anzusteuern. Zum einen kann man den Höhenmesser dann nur an Orten mit funktionierender WLAN-Verbindung nutzen (also nicht draußen auf dem Feld!), zum anderen ist das ESP2866-Modul nicht sehr sicher, bietet also ein potentielles Einfallstor an der Firewall vorbei. Das Ziel ist also, dass der Höhenmesser sein eigenes Netzwerk erstellt, mit dem sich der Client dann verbinden kann. Erstmal haben wir dann aber einen Webserver mit Hilfe des Beispiels der Library aufgesetzt:
-```
+```c
 #include <ESP8266WiFi.h>
 #include <WiFiClient.h>
 #include <ESP8266WebServer.h>
