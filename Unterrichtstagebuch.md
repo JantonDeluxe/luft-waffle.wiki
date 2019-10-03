@@ -73,7 +73,7 @@ Sehr geholfen haben uns bei der Installation diesese beiden Tutorials:
 
 Wenn wir diesen Schritt nicht vergessen hätten, hätte das Hochladen des Programms trotzdem nicht funktioniert, da auf der Hersteller-Website des D1 eine veraltete Boardverwalter-URL angegeben war, was uns nur durch Zufall aufgefallen ist. 
 
-## 28.August
+## 28. August
 Heute konnten wir endlich testen, ob wir den Sensor richtig verkabelt haben. Dafür haben wir das oben erwähnte Example Sketch auf den D1 hochgeladen und die Daten ausgelsen. Das funktioniert so:
 
 In Text-Form: _Werkzeuge_ -> _Serieller Monitor_
@@ -106,7 +106,7 @@ Letzlich lag das daran, dass die Höhe nur in ganzen Zahlen ausgegeben wurde und
 
 Mit dem ersten Example Skecth haben wir dann den Zeitraum gemessen, in dem die Messwerte eine Ungenauigkeit von 2 Metern übersteigen. Der Zeitraum beträgt 18 Minuten. Um sicher zugehen, dass die Abweichung nicht zu groß wird, sollte also etwa alle 10 Minuten eine Rekalibrierung vorgenommen werden, um einen neuen Nullwert zu errechnen.
 
-## 29.August
+## 29. August
 Heute haben wir mit Hilfe dieses  das OLED-Display in Betrieb genommen.
 
 Übersicht welcher Pin wohin
